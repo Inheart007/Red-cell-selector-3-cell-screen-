@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Reagent Red Cell Selector">
+  <rect width="512" height="512" rx="112" fill="#17312d"/>
+  <circle cx="256" cy="246" r="142" fill="#e84d43"/>
+  <ellipse cx="256" cy="246" rx="86" ry="42" fill="#b92f2b"/>
+  <path d="M118 380h276" stroke="#98cbbb" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="174" cy="380" r="22" fill="#fff27a"/>
+  <circle cx="256" cy="380" r="22" fill="#fff27a"/>
+  <circle cx="338" cy="380" r="22" fill="#fff27a"/>
+</svg>

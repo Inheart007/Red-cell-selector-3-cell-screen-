@@ -4,6 +4,8 @@ A browser-based tool for selecting three reagent red-cell donors against configu
 
 Open `index.html` in a modern browser. No installation or internet connection is required. Use **Export data** to save a workspace and **Import data** to restore its antigen order, donor pool, and requirements.
 
+When served over HTTPS (for example, with GitHub Pages), the selector is installable as a Progressive Web App and works offline after the first successful visit.
+
 ## Workflow
 
 1. Define the antigen columns.
