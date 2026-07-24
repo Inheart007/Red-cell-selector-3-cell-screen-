@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reagent Red Cell Selector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Manufacturing selection workspace</p>
+      <h1>Reagent Red Cell Selector</h1>
+      <p class="subtitle">Match donor phenotypes to a three-cell antibody screening specification.</p>
+    </div>
+    <div class="header-actions">
+      <button id="resetAntigens" class="danger-outline">Reset antigens</button>
+      <button id="resetDonors" class="danger-outline">Reset donor pool</button>
+      <button id="resetRequirements" class="danger-outline">Reset requirements</button>
+      <button id="loadSample" class="secondary">Load sample</button>
+      <button id="exportData" class="secondary">Export data</button>
+      <label class="button secondary">Import data<input id="importData" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+
+  <main>
+    <nav class="steps" aria-label="Workflow">
+      <button data-step="1" class="active"><span>1</span> Antigens</button>
+      <button data-step="2"><span>2</span> Donor pool</button>
+      <button data-step="3"><span>3</span> Requirements</button>
+      <button data-step="4"><span>4</span> Results</button>
+    </nav>
+
+    <section id="step1" class="panel active">
+      <div class="panel-heading">
+        <div><p class="kicker">Step 1</p><h2>Define antigen columns</h2></div>
+        <button id="addAntigen">+ Add antigen</button>
+      </div>
+      <p class="help">Use the antigens included in your product specification. Drag antigen chips to reorder every table. Removing an antigen also removes its donor and requirement data.</p>
+      <div id="antigenList" class="chip-list"></div>
+      <div class="next-row"><button data-next="2">Continue to donor pool →</button></div>
+    </section>
+
+    <section id="step2" class="panel">
+      <div class="panel-heading">
+        <div><p class="kicker">Step 2</p><h2>Enter donor phenotypes</h2></div>
+        <button id="addDonor">+ Add donor</button>
+      </div>
+      <p class="help">Enter each donor as an antigram row: 0 = negative, + = positive, and ++ = homozygous. Donor identifiers should be internal, non-patient identifiers.</p>
+      <div class="table-wrap"><table id="donorTable"></table></div>
+      <div class="next-row"><button data-next="3">Continue to requirements →</button></div>
+    </section>
+
+    <section id="step3" class="panel">
+      <div class="panel-heading">
+        <div><p class="kicker">Step 3</p><h2>Set three-cell requirements</h2></div>
+      </div>
+      <p class="help">Set the antigen coverage required anywhere across the three selected cells. The antigen does not need to be assigned to a particular screen-cell position.</p>
+      <h3>Flexible coverage across the three-cell set</h3>
+      <p class="help">For example, “minimum positive = 1” means at least one of Cells I, II, or III must carry the antigen. A homozygous cell also counts as positive.</p>
+      <div class="table-wrap compact"><table id="coverageTable"></table></div>
+      <details class="advanced">
+        <summary>Advanced: require an antigen on a specific cell</summary>
+        <p class="help">Use this only when your specification explicitly requires an antigen state on Cell I, II, or III. “Positive” accepts positive or homozygous expression.</p>
+        <div class="table-wrap"><table id="requirementTable"></table></div>
+      </details>
+      <div class="next-row"><button id="findMatches" class="primary large">Find matching three-cell sets</button></div>
+    </section>
+
+    <section id="step4" class="panel">
+      <div class="panel-heading">
+        <div><p class="kicker">Step 4</p><h2>Matching screen-cell sets</h2></div>
+        <button id="rerun" class="secondary">Run again</button>
+      </div>
+      <div id="resultSummary" class="summary"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <dialog id="antigenDialog">
+    <form method="dialog" id="antigenForm">
+      <h2>Add antigen</h2>
+      <label>Antigen name<input id="antigenName" required maxlength="16" placeholder="e.g. Jkᵃ"></label>
+      <div class="dialog-actions"><button id="cancelAntigen" type="button" class="secondary">Cancel</button><button id="saveAntigen" type="submit" value="default">Add</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
